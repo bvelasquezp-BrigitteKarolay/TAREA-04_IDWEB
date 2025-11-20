@@ -1,0 +1,339 @@
+<!--Autora: Brigitte Karolay Velasquez Puma -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TAREA 4</title>
+
+
+ <style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 22px;
+    line-height: 1.5;
+    background: #0e0b16;          
+    color: #e5d9ff;              
+
+  h1 {
+    margin-bottom: 18px;
+    font-size: 28px;
+    color: #c77dff;              
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px #6a1bb8;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin: 0 0 10px 0;
+    color: #b892ff;
+    text-shadow: 0 0 4px #5d26c1;
+  }
+
+  /*SECCIONE*/
+  section {
+    border: 1px solid #372a60;
+    background: #161026;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(143, 69, 255, 0.18);
+  }
+
+  /*FORMULARIOS E INPUTS*/
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #4e3a7b;
+    background: #1d152e;
+    color: #e7d9ff;
+    box-sizing: border-box;
+    margin-top: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: #b26bff;
+    outline: none;
+    background: #221836;
+    box-shadow: 0 0 8px #8d3cff;
+  }
+
+  /*BOTONES*/
+  button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    background: linear-gradient(135deg, #5313c6, #8d3cff);
+    color: #fff;
+    font-weight: bold;
+    transition: transform 0.15s ease, background 0.2s ease;
+    margin-top: 6px;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #381184, #6f29d7);
+  }
+
+  /*LISTAS Y TABLAS*/
+  ul,
+  ol {
+    padding-left: 22px;
+    margin-top: 8px;
+    color: #e9ddff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  th, td {
+    border: 1px solid #4a3870;
+    padding: 8px;
+    text-align: left;
+    color: #ebdcff;
+  }
+
+  th {
+    background: #291f40;
+    font-weight: bold;
+  }
+
+  tr:nth-child(even) {
+    background: #1a132c;
+  }
+
+  tr:nth-child(odd) {
+    background: #201734;
+  }
+
+  /*CAJAS EJERCICIO 5*/
+  .caja {
+    width: 100px;
+    height: 60px;
+    display: inline-block;
+    vertical-align: middle;
+    border-radius: 8px;
+    border: 1px solid #5c3b92;
+    background: #221737;
+    margin-right: 10px;
+    text-align: center;
+    line-height: 60px;
+    font-weight: bold;
+    color: #d7c7ff;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .caja:hover {
+    transform: translateY(-4px);
+    background: #2d1d4c;
+    box-shadow: 0 0 10px #8d3cff;
+  }
+
+  .activa {
+    border: 2px solid #b874ff;
+    background: #3d2764 !important;
+    box-shadow: 0 0 12px #ba79ff;
+  }
+
+  /*RESULTADOS Y MENSAJES*/
+  .resultado {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #cfa8ff;
+  }
+</style>
+
+
+</head>
+<body>
+
+  <h1>TAREA 4 IDWEB</h1>
+
+  <!-- EJERCICIO 1 -->
+  <section id="ej1">
+    <h2>Ejercicio 1</h2>
+    <div class="controls">
+      <button id="btn-aleatorio">CAMBIAR FONDO ALEATORIO</button>
+    </div>
+    <p class="nota">AL HACER CLICK SE CAMBIA EL FONDO DE LA PAGINA</p>
+  </section>
+
+  <!-- EJERCICIO 2 -->
+  <section id="ej2">
+    <h2>Ejercicio 2</h2>
+    <form id="form-agregar-tarea">
+      <input id="input-tarea" type="text" placeholder="Texto de la tarea" required />
+      <div class="controls" style="margin-top:8px;">
+        <button id="btn-agregar-tarea" type="submit">AGREGAR TAREA</button>
+      </div>
+    </form>
+    <ul id="lista-tareas"></ul>
+  </section>
+
+  <!-- EJERCICIO 3 -->
+  <section id="ej3-tarea">
+    <h2>Ejercicio 3</h2>
+    <form id="form-agregar-tarea-deleg">
+      <input id="input-tarea-deleg" type="text" placeholder="Texto de la tarea (delegacion)" required />
+      <div class="controls" style="margin-top:8px;">
+        <button id="btn-agregar-tarea-deleg" type="submit">AGREGAR (DELEGACION)</button>
+      </div>
+    </form>
+    <ul id="lista-tareas-deleg"></ul>
+    <p style="font-size:13px; margin-top:6px;">NOTA: LA LISTA TIENE UN SOLO LISTENER PARA MANEJAR EL BORRADO</p>
+  </section>
+
+  <!-- EJERCICIO 4 -->
+  <section id="ej4">
+    <h2>Ejercicio 4</h2>
+    <div class="controls">
+      <button id="btn-toggle-sort">ORDENAR ASC/DESC POR EDAD</button>
+    </div>
+    <div style="margin-top:8px;">
+      <table id="tabla-personas">
+        <thead>
+          <tr><th>Nombre</th><th>Edad</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ana</td><td data-edad="28">28</td></tr>
+          <tr><td>Carlos</td><td data-edad="22">22</td></tr>
+          <tr><td>Beatriz</td><td data-edad="35">35</td></tr>
+          <tr><td>Diego</td><td data-edad="19">19</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EJERCICIO 5 -->
+  <section id="ej5">
+    <h2>Ejercicio 5</h2>
+    <div class="controls">
+      <div class="caja" id="caja-1">CAJA 1</div>
+      <div class="caja" id="caja-2">CAJA 2</div>
+      <div class="caja" id="caja-3">CAJA 3</div>
+    </div>
+  </section>
+
+  <!-- EJERCICIO 6 -->
+  <section id="ej6">
+    <h2>Ejercicio 6</h2>
+    <div class="controls">
+      <button id="btn-fetch-usuarios">CARGAR USUARIOS</button>
+    </div>
+    <div id="usuarios-consola" class="resultado" aria-live="polite"></div>
+    <div id="usuarios-html" style="margin-top:8px;"></div>
+  </section>
+
+  <!-- EJERCICIO 7 -->
+  <section id="ej7">
+    <h2>Ejercicio 7</h2>
+    <div class="controls">
+      <button id="btn-usuarios-lista">MOSTRAR NOMBRES Y CORREOS</button>
+    </div>
+    <ol id="lista-usuarios" style="margin-top:8px;"></ol>
+  </section>
+
+  <!-- EJERCICIO 8 -->
+  <section id="ej8">
+    <h2>Ejercicio 8</h2>
+    <form id="form-nuevo-post">
+      <input id="post-title" type="text" placeholder="title" required />
+      <textarea id="post-body" rows="3" placeholder="body" required style="margin-top:8px;"></textarea>
+      <input id="post-userid" type="number" placeholder="userId" required style="margin-top:8px;" />
+      <div class="controls" style="margin-top:8px;">
+        <button id="btn-enviar-post" type="submit">ENVIAR POST</button>
+      </div>
+    </form>
+    <pre id="respuesta-post" style="background:#f7f7f7; padding:8px; margin-top:8px;"></pre>
+  </section>
+
+  <!-- EJERCICIO 9 -->
+  <section id="ej9">
+    <h2>Ejercicio 9</h2>
+    <div class="controls">
+      <button id="btn-fetch-valido">PROBAR URL VALIDA</button>
+      <button id="btn-fetch-invalido">PROBAR URL INVALIDA</button>
+    </div>
+    <pre id="salida-asincrona" style="background:#f7f7f7; padding:8px; margin-top:8px;"></pre>
+  </section>
+
+  <!-- EJERCICIO 10 -->
+  <section id="ej10">
+    <h2>Ejercicio 10</h2>
+    <form id="form-envio-usuario">
+      <input id="nombre-usuario" type="text" placeholder="Nombre" required />
+      <input id="email-usuario" type="email" placeholder="Email" required style="margin-top:8px;" />
+      <div class="controls" style="margin-top:8px;">
+        <button type="submit" id="btn-enviar-usuario">ENVIAR</button>
+      </div>
+    </form>
+    <div id="resultado-envio" class="resultado" aria-live="polite"></div>
+  </section>
+
+  <!-- EJERCICIO 11 -->
+  <section id="ej11-modulos">
+    <h2>Ejercicio 11</h2>
+    <p style="font-size:13px;">LA SOLUCION SE PROPORCIONARAN LOS ARCHIVOS operaciones.js Y app.js</p>
+  </section>
+
+  <!-- EJERCICIO 12 -->
+  <section id="ej12-modulos">
+    <h2>Ejercicio 12</h2>
+    <p style="font-size:13px;">LA SOLUCION SE PROPORCIONARAN LOS ARCHIVOS datos.js, filtros.js Y main.js</p>
+  </section>
+
+  <!-- EJERCICIO 13 -->
+ <section id="ej13-regex">
+  <h2>Ejercicio 13 - Expresiones Regulares</h2>
+</p>
+
+  <pre style="
+  background:#1a0b2e;
+  padding:16px;
+  border-radius:10px;
+  border:1px solid #421e69;
+  white-space:pre-wrap;
+  font-size:15px;
+  color:#f2eaff;
+  box-shadow:0 3px 8px rgba(0,0,0,0.25);
+">
+
+
+a) SOLO LETRAS 
+   /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü]+$/
+
+b) SOLO NUMEROS
+   /^[0-9]+$/
+
+c) DNI PERUANO 
+   /^[0-9]{8}$/
+
+d) CELULAR PERUANO 
+   /^9[0-9]{8}$/
+
+e) CONTRASEÑA SEGURA
+   (al menos 8 caracteres, 1 mayúscula, 1 minúscula, 1 número y 1 símbolo @#$%^&*_-)
+   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$%^&*_\-])[A-Za-z\d@#$%^&*_\-]{8,}$/
+
+  </pre>
+
+  <p style="font-size:13px; margin-top:6px;">
+    *Este ejercicio es teórico. Solo se muestran las expresiones regulares, no se ejecutan con JavaScript.*
+  </p>
+</section>
+
+
+  <script src="TAREA4.js"></script>
+</body>
+</html>
